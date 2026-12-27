@@ -92,10 +92,10 @@ export default function App() {
     setMessages(next);
     setBusy(true);
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: clean, language, history: next.slice(-12) })
+        body: JSON.stringify({ message: clean, language, history: messages.slice(-10) })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Chat service unavailable.");
